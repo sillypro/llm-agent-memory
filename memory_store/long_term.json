@@ -1,0 +1,99 @@
+{
+  "successful_sequences": {
+    "boil": [
+      [
+        "open door to kitchen",
+        "go to kitchen",
+        "pick up lighter",
+        "open door to bathroom",
+        "go to bathroom",
+        "focus on substance in toilet",
+        "dunk cup into toilet",
+        "pick up cup",
+        "go to kitchen",
+        "move cup containing water to stove",
+        "activate stove"
+      ],
+      [
+        "go to bathroom",
+        "focus on substance in toilet",
+        "move cup containing water to stove",
+        "activate stove",
+        "activate stove",
+        "activate stove"
+      ]
+    ],
+    "freeze": [
+      [
+        "go to bathroom",
+        "focus on substance in toilet",
+        "move cup containing water to freezer",
+        "wait",
+        "wait"
+      ]
+    ],
+    "find-animal": [
+      [
+        "open door",
+        "go to hallway",
+        "go to kitchen",
+        "focus on adult bee in greenhouse",
+        "focus on adult bee in inventory",
+        "move adult bee to green box"
+      ]
+    ]
+  },
+  "failed_actions": {
+    "boil": {
+      "focus on sink": 3,
+      "focus on orange juice": 3,
+      "focus on water": 4,
+      "\"dunk cup into toilet\" is not in the valid actions list. However, \"dunk toilet into cup\" is there. That already happened but didn't seem to fill the cup. Let me check the cup's contents. I should look at the cup to see if it contains water now. If not, I might need to try a different approach like \"pour\" or \"move\" actions. Actually, looking at valid actions, I see \"dunk toilet into cup\" is the only dunk option. Let me look at the cup first to see if it has water.": 1,
+      "look at cup": 1,
+      "dunk toilet into cup": 5,
+      "look in cup": 1,
+      "focus on substance in cup": 2,
+      "dunk toilet into cup containing nothing in inventory": 4,
+      "\"dunk cup into toilet\". But wait \u2014 the valid actions list has \"dunk toilet into cup\" but not \"dunk cup into toilet\". The cup is currently in the toilet, so I need to pick it up first, then dunk it. Let me pick up the cup.": 1
+    },
+    "freeze": {
+      "focus on water": 2,
+      "dunk toilet into cup": 3,
+      "\"dunk toilet into cup\" is wrong \u2014 that dunks the toilet into the cup, which doesn't make sense. The correct action should be \"dunk cup into toilet\" but that's not in the valid actions list. Looking at the valid actions, I see \"dunk toilet into cup\" \u2014 that's the only dunk action available. Let me check if the cup already has water. I should look at the cup first.": 1,
+      "look at cup": 1
+    },
+    "find-animal": {
+      "focus on bee 0": 1,
+      "inventory": 1
+    }
+  },
+  "env_facts": [
+    "In task 'boil': water is found in the bathroom toilet as 'substance in toilet'.",
+    "In task 'boil': the bathroom door is accessed from the KITCHEN, not the hallway.",
+    "In task 'boil': use 'dunk cup into toilet' to collect water from the toilet into the cup.",
+    "In task 'boil': use 'move cup containing water to stove' (exact name) to place cup on stove.",
+    "In task 'boil': repeatedly activate the stove each turn until the task completes (~10 turns).",
+    "In task 'boil': action 'focus on substance in toilet' was effective.",
+    "In task 'boil': action 'activate stove' was effective.",
+    "In task 'boil': action 'go to bathroom' was effective.",
+    "In task 'boil': action 'move cup containing water to stove' was effective.",
+    "In task 'freeze': action 'go to bathroom' was effective.",
+    "In task 'freeze': action 'focus on substance in toilet' was effective.",
+    "In task 'freeze': action 'move cup containing water to freezer' was effective.",
+    "In task 'freeze': action 'wait' was effective.",
+    "In task 'find-animal': action 'open door to kitchen' was effective.",
+    "In task 'find-animal': action 'go to kitchen' was effective.",
+    "In task 'find-animal': action 'open door' was effective.",
+    "In task 'find-animal': action 'go to hallway' was effective.",
+    "In task 'find-animal': action 'focus on adult bee in greenhouse' was effective.",
+    "In task 'find-animal': action 'focus on adult bee in inventory' was effective.",
+    "In task 'find-animal': action 'move adult bee to green box' was effective."
+  ],
+  "cross_task_knowledge": [
+    "Room layout: start room connects to Kitchen (via 'open door to kitchen'). Kitchen connects to Bathroom (via 'open door to bathroom') and Hallway. Always explore all rooms before concluding an object is missing.",
+    "Collecting liquids: use 'dunk [cup] into [liquid source]' to fill a cup. The cup name changes after filling (e.g., 'cup containing water'). Use the new name in subsequent actions.",
+    "Heating or cooling objects: place the container on/in the appliance first, then repeatedly activate it (~15-20 times). Do NOT leave the room or do other actions while waiting \u2014 keep activating every single step.",
+    "focus on [substance]: use EXACTLY ONCE per task at the start. ONLY use on the target substance (e.g., 'water', 'ice'). NEVER focus on containers, appliances, or rooms \u2014 large penalty (-100). Do NOT re-focus after collecting.",
+    "Object names are exact: always use the full name as shown in observations (e.g., 'cup containing water', 'substance in toilet'). Shortened names cause 'No known action' errors."
+  ]
+}

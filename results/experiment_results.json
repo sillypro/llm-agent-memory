@@ -1,0 +1,118 @@
+{
+  "no_memory": [
+    {
+      "task": "boil",
+      "success": false,
+      "score": 70,
+      "steps": 80,
+      "variation": 0
+    },
+    {
+      "task": "boil",
+      "success": false,
+      "score": 72,
+      "steps": 80,
+      "variation": 1
+    },
+    {
+      "task": "freeze",
+      "success": true,
+      "score": 100,
+      "steps": 32,
+      "variation": 0
+    },
+    {
+      "task": "freeze",
+      "success": false,
+      "score": 87,
+      "steps": 80,
+      "variation": 1
+    },
+    {
+      "task": "find-animal",
+      "success": false,
+      "score": -100,
+      "steps": 69,
+      "variation": 0
+    },
+    {
+      "task": "find-animal",
+      "success": false,
+      "score": 83,
+      "steps": 80,
+      "variation": 1
+    },
+    {
+      "task": "melt",
+      "success": false,
+      "score": 42,
+      "steps": 80,
+      "variation": 0
+    },
+    {
+      "task": "melt",
+      "success": false,
+      "score": 38,
+      "steps": 80,
+      "variation": 1
+    }
+  ],
+  "with_memory": [
+    {
+      "task": "boil",
+      "success": true,
+      "score": 100,
+      "steps": 37,
+      "variation": 0
+    },
+    {
+      "task": "boil",
+      "success": false,
+      "score": 72,
+      "steps": 80,
+      "variation": 1
+    },
+    {
+      "task": "freeze",
+      "success": true,
+      "score": 100,
+      "steps": 28,
+      "variation": 0
+    },
+    {
+      "task": "freeze",
+      "success": true,
+      "score": 100,
+      "steps": 57,
+      "variation": 1
+    },
+    {
+      "task": "find-animal",
+      "success": false,
+      "score": 25,
+      "steps": 80,
+      "variation": 0
+    },
+    {
+      "task": "find-animal",
+      "success": true,
+      "score": 100,
+      "steps": 44,
+      "variation": 1
+    },
+    {
+      "task": "melt",
+      "success": false,
+      "score": 42,
+      "steps": 80,
+      "variation": 0
+    },
+    {
+      "task": "melt",
+      "success": false,
+      "score": 38,
+      "steps": 80,
+      "variation": 1
+    }
+  ]
+}
